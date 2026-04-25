@@ -4,6 +4,10 @@ import axios from 'axios';
 import dotenv from 'dotenv';
 dotenv.config();
 
+const app = express();
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
 const DB_CONFIG = {
   server: process.env.DB_SERVER,
   user: process.env.DB_USER,
